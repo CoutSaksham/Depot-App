@@ -78,7 +78,11 @@ class UsersController < ApplicationController
 
   def line_items
 <<<<<<< HEAD
+<<<<<<< HEAD
     @pagy, @line_items = pagy(@user.line_items, limit: LINE_ITEMS_PER_PAGE)
+=======
+    @pagy, @line_items = pagy(@user.line_items + @cart.line_items, limit: LINE_ITEMS_PER_PAGE)
+>>>>>>> d1761c4 (Still working)
 =======
     @pagy, @line_items = pagy(@user.line_items + @cart.line_items, limit: LINE_ITEMS_PER_PAGE)
 >>>>>>> d1761c4 (Still working)
@@ -92,8 +96,11 @@ class UsersController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def load_user
       @user = User.find(params.expect(:id))
+<<<<<<< HEAD
       rescue ActiveRecord::RecordNotFound
         flash[:alert] = "User not found!"
+=======
+>>>>>>> d1761c4 (Still working)
     end
 
     # Only allow a list of trusted parameters through.
