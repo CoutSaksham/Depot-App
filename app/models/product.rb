@@ -3,8 +3,11 @@ class Product < ApplicationRecord
   MAXIMUM_DESCRIPTION_WORDS = 10
   EXACT_NUMBER_OF_PERMALINK_WORDS = 3
   DEFAULT_TITLE = "abc".freeze
+<<<<<<< HEAD
   INCREMENT_DELTA = 1
   DECREMENT_DELTA = -1
+=======
+>>>>>>> 5333909 (Last one pending)
   MAXIMUM_NUMBER_OF_PHOTOS = 3
 
   has_many :line_items, dependent: :restrict_with_error
