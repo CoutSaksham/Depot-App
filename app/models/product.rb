@@ -44,7 +44,7 @@ class Product < ApplicationRecord
   scope :enabled, -> { where(enabled: true) }
   scope :associated_with_line_item, -> { joins(:line_items).distinct }
 
-  def self.associated_with_line_item_titles
+  def self.has_line_item_titles
     associated_with_line_item.pluck(:title)
   end
 
