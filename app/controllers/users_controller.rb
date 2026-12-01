@@ -76,7 +76,7 @@ class UsersController < ApplicationController
     @pagy, @orders = pagy(@user.orders, limit: ORDERS_PER_PAGE)
   end
 
-  def line_items
+  def line_items  
     @pagy, @line_items = pagy(@user.line_items, limit: LINE_ITEMS_PER_PAGE)
   end
 
@@ -94,6 +94,6 @@ class UsersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.expect(user: [ :name, :email, :password, :password_confirmation, address_attributes: [ :street, :city, :state, :country, :pincode ]])
+      params.expect(user: [ :name, :email, :password, :password_confirmation, address_attributes: [ :city, :state, :country, :pincode ]])
     end
 end

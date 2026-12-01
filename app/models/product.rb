@@ -69,6 +69,12 @@ class Product < ApplicationRecord
     Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
   end
 
+  private def max_three_images
+    if images.attachments.size > MAXIMUM_NUMBER_OF_PHOTOS
+      errors.add(:images, "Cannot upload more than #{MAXIMUM_NUMBER_OF_PHOTOS}")
+    end
+  end
+
   private def description_words
     description ? description.scan(WORDS) : []
   end
