@@ -1,6 +1,5 @@
 class UsersController < ApplicationController
   include Pagy::Method
-<<<<<<< HEAD
   include CurrentCart
 
   ORDERS_PER_PAGE = 5
@@ -11,14 +10,6 @@ class UsersController < ApplicationController
   before_action :set_cart, only: %i[ line_items ]
 
   layout "my_orders", only: %i[ orders line_items ]
-=======
-  include CurrentUser
-  include CurrentCart
-
-  before_action :load_user, only: %i[ show edit update destroy ]
-  before_action :current_user, only: %i[ orders line_items ]
-  before_action :set_cart, only: %i[ line_items ]
->>>>>>> d1761c4 (Still working)
 
   # GET /users or /users.json
   def index
@@ -85,7 +76,7 @@ class UsersController < ApplicationController
     @pagy, @orders = pagy(@user.orders, limit: ORDERS_PER_PAGE)
   end
 
-  def line_items
+  def line_items  
     @pagy, @line_items = pagy(@user.line_items, limit: LINE_ITEMS_PER_PAGE)
   end
 
