@@ -3,6 +3,8 @@ class Product < ApplicationRecord
   MAXIMUM_DESCRIPTION_WORDS = 10
   EXACT_NUMBER_OF_PERMALINK_WORDS = 3
   DEFAULT_TITLE = "abc".freeze
+  INCREMENT_DELTA = 1
+  DECREMENT_DELTA = -1
 
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
@@ -44,21 +46,24 @@ class Product < ApplicationRecord
   end
 
   private def increment_related_category_parent_counter
-    category.update_parent_counter(1) if category.parent_category_id.present?
+    Category.update_counters(category.parent_id, products_count: INCREMENT_DELTA) if category.parent_id.present?
   end
 
   private def decrement_related_category_parent_counter
-    category.update_parent_counter(-1) if category.parent_category_id.present?   
+    Category.update_counters(category.parent_id, products_count: DECREMENT_DELTA) if category.parent_id.present?   
   end
 
   private def update_related_category_parent_counter
-    old_category_id, new_category_id = saved_change_to_category_id
+    old_id, new_id = saved_change_to_category_id
 
-    old_category = Category.find_by(id: old_category_id)
-    new_category = Category.find_by(id: new_category_id)
+    parent_ids = Category.where(id: [old_id, new_id]).pluck(:id, :parent_id).to_h
+    old_parent_id = parent_ids[old_id]
+    new_parent_id = parent_ids[new_id]
 
-    old_category.update_parent_counter(-1) if old_category&.parent_category_id.present?
-    new_category.update_parent_counter(1) if new_category&.parent_category_id.present?
+    return if old_parent_id == new_parent_id  # same parent, or both top-level: net zero
+
+    Category.update_counters(old_parent_id, products_count: DECREMENT_DELTA) if old_parent_id
+    Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
   end
 
   private def description_words
