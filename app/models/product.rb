@@ -44,12 +44,10 @@ class Product < ApplicationRecord
   end
 
   private def increment_related_category_parent_counter
-    category = Category.find(category_id_in_database)
     category.update_parent_counter(1) if category.parent_category_id.present?
   end
 
   private def decrement_related_category_parent_counter
-    category = Category.find(category_id_in_database)
     category.update_parent_counter(-1) if category.parent_category_id.present?   
   end
 
