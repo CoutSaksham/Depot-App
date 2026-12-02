@@ -30,14 +30,11 @@ class Product < ApplicationRecord
   validates :discount_price, less_than_price: true
   validates :discount_price, numericality: { less_than_or_equal_to: :price }
 
-  before_validation :set_default_title, unless: -> { title.present? }
-  before_validation :set_default_discount_price, unless: -> { discount_price.present? }
-  after_create -> { update_related_category_parent_counter(1) }
-  after_destroy -> { update_related_category_parent_counter(-1) }
-  before_update -> { update_related_category_parent_counter(-1) },
-                if: :will_save_change_to_category_id?
-  after_update -> { update_related_category_parent_counter(1) },
-                if: :saved_change_to_category_id?
+  before_validation :set_default_title, unless: :title?
+  before_validation :set_default_discount_price, unless: :discount_price?
+  after_create :increment_related_category_parent_counter
+  after_destroy :decrement_related_category_parent_counter
+  after_update :update_related_category_parent_counter, if: :saved_change_to_category_id?
   
   scope :enabled, -> { where(enabled: true) }
   scope :associated_with_line_item, -> { joins(:line_items).distinct }
@@ -46,9 +43,24 @@ class Product < ApplicationRecord
     associated_with_line_item.pluck(:title)
   end
 
-  private def update_related_category_parent_counter(num)
+  private def increment_related_category_parent_counter
     category = Category.find(category_id_in_database)
-    category.update_parent_counter(num) if category.parent_category_id.present?
+    category.update_parent_counter(1) if category.parent_category_id.present?
+  end
+
+  private def decrement_related_category_parent_counter
+    category = Category.find(category_id_in_database)
+    category.update_parent_counter(-1) if category.parent_category_id.present?   
+  end
+
+  private def update_related_category_parent_counter
+    old_category_id, new_category_id = saved_change_to_category_id
+
+    old_category = Category.find_by(id: old_category_id)
+    new_category = Category.find_by(id: new_category_id)
+
+    old_category.update_parent_counter(-1) if old_category&.parent_category_id.present?
+    new_category.update_parent_counter(1) if new_category&.parent_category_id.present?
   end
 
   private def description_words

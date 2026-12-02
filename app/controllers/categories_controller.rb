@@ -3,7 +3,7 @@ class CategoriesController < ApplicationController
 
   # GET /categories or /categories.json
   def index
-    @categories = Category.eager_load(:sub_categories)
+    @categories = Category.includes(:sub_categories)
   end
 
   # GET /categories/1 or /categories/1.json
@@ -25,7 +25,7 @@ class CategoriesController < ApplicationController
 
     respond_to do |format|
       if @category.save
-        format.html { redirect_to @category, notice: "Category was successfully created." }
+        format.html { redirect_to @category, notice: t("categories.create.notice") }
         format.json { render :show, status: :created, location: @category }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -49,11 +49,29 @@ class CategoriesController < ApplicationController
 
   # DELETE /categories/1 or /categories/1.json
   def destroy
-    @category.destroy!
+    if @category.destroy
+      respond_to do |format|
+        format.html do
+          redirect_to categories_path,
+                      notice: "Category was successfully destroyed.",
+                      status: :see_other
+        end
 
-    respond_to do |format|
-      format.html { redirect_to categories_path, notice: "Category was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+        format.json { head :no_content }
+      end
+    else
+      respond_to do |format|
+        format.html do
+          redirect_to categories_path,
+                      alert: "Category could not be deleted.",
+                      status: :see_other
+        end
+
+        format.json do
+          render json: { error: @category.errors.full_messages },
+                status: :unprocessable_entity
+        end
+      end
     end
   end
 
@@ -65,6 +83,6 @@ class CategoriesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def category_params
-      params.fetch(:category, {})
+      params.expect(category: [:name, :parent_category_id])
     end
 end

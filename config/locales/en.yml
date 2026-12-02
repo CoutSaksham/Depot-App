@@ -78,3 +78,6 @@ en:
   thanks: "Thank you for your order"
   user_mailer:
     welcome: "Welcome!"
+  categories:
+    create:
+      notice: "Category was successfully created"
