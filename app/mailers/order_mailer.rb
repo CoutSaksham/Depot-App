@@ -8,6 +8,16 @@ class OrderMailer < ApplicationMailer
   #
   def received(order)
     @order = order
+
+    # @order.line_items.each do |item|
+    #   item.product.images.each do |img|
+    #     attachments[img.filename.to_s] = {
+    #         mime_type: img.content_type,
+    #         content: img.download
+    #       }
+    #   end
+    # end
+
     mail to: order.email, subject: "Pragmatic Store Order Confirmation"
   end
 
