@@ -6,7 +6,7 @@ class AdminController < ApplicationController
   def index
     @total_orders = Order.count
     from = params[:from] || Date.current - RECENT_ORDERS_WINDOW
-    to = params[:to] || Date.current
+    to = params[:to] || (Date.current + 1.day)
     if to < from
       flash[:notice] = "End date cannot be less than start date"
     end
