@@ -4,7 +4,7 @@
   <div style="margin-bottom:20px;">
     <strong style="display:block; font-size:12px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Name</strong>
     <div style="font-size:20px; font-weight:700; color:#0f172a;">
-      <%= category.name %>
+      <%= link_to category.name, books_category_path(category) %>
     </div>
   </div>
 

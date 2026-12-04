@@ -1,46 +1,58 @@
 Rails.application.routes.draw do
-  resources :addresses
-  resources :categories
-  # get "admin" => "admin#index"
-  namespace :admin do
-    get "reports", to: "index"
-    get "categories", to: "categories"
-  end
-  controller :sessions do
-    get "login" => :new
-    post "login" => :create
-    delete "logout" => :destroy
-  end
-  get "sessions/new"
-  get "sessions/create"
-  get "sessions/destroy"
 
-  resources :users, only: [] do
-    get :orders, on: :collection
-    get :line_items, on: :collection
-  end
-  resources :users
-
-  resources :support_requests, only: %i[ index update ]
-
-  scope "(:locale)" do
-    resources :orders
-    resources :line_items do
+  constraints NonFirefoxConstraint.new do
+    resources :addresses
+    resources :categories do
       member do
-        patch :update_quantity
+        get :books, to: "categories#books", constraints: { id: /\d+/ }
       end
     end
 
-    resources :carts do
-      member do
-        patch :empty
-      end
+    get "/categories/:id/books", to: redirect("/")
+    # get "admin" => "admin#index"
+    namespace :admin do
+      get "reports", to: "index"
+      get "categories", to: "categories"
     end
+    controller :sessions do
+      get "login" => :new
+      post "login" => :create
+      delete "logout" => :destroy
+    end
+    get "sessions/new"
+    get "sessions/create"
+    get "sessions/destroy"
+    
+    resources :users, only: [] do
+      get :orders, on: :collection
+      get :line_items, on: :collection
+    end
+    resources :users
 
-    resources :products
+    get "/my-orders", to: "users#orders"
+    get "/my-items", to: "users#line_items"
 
-    root "store#index", as: "store_index"
+    resources :support_requests, only: %i[ index update ]
+
+    scope "(:locale)" do
+      resources :orders
+      resources :line_items do
+        member do
+          patch :update_quantity
+        end
+      end
+
+      resources :carts do
+        member do
+          patch :empty
+        end
+      end
+
+      resources :products, path: "books"
+    end
   end
+
+  root "store#index", as: "store_index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
