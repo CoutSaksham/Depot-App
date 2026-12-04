@@ -1,5 +1,36 @@
-<h1>Order#received</h1>
+<h2>
+  <%= t("order_mailer.received.greeting", name: @order.name) %>
+</h2>
+
+<p><%= t("order_mailer.received.thank_you") %></p>
+
+<p><%= t("order_mailer.received.order_items") %></p>
+
+<% @order.line_items.each do |line_item| %>
+  <div>
+    <h3><%= line_item.product.title %></h3>
+
+    <p>
+      <%= t("order_mailer.received.quantity") %>:
+      <%= line_item.quantity %>
+    </p>
+
+    <p>
+      <%= t("order_mailer.received.price") %>:
+      <%= number_to_currency(line_item.product.price) %>
+    </p>
+
+    <% img = line_item.product.images.first %>
+
+    <% if img.present? %>
+      <%= image_tag attachments["#{line_item.id}_#{img.filename}"].url %>
+    <% end %>
+  </div>
+<% end %>
 
 <p>
-  <%= @greeting %>, find me in app/views/order_mailer/received.html.erb
+  <%= t("order_mailer.received.total") %>:
+  <%= number_to_currency(@order.line_items.sum { |item| item.quantity * item.product.price }) %>
 </p>
+
+<p><%= t("order_mailer.received.shipping") %></p>

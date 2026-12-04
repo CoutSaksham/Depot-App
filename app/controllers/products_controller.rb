@@ -26,7 +26,7 @@ class ProductsController < ApplicationController
 
     respond_to do |format|
       if @product.save
-        format.html { redirect_to @product, notice: "Product was successfully created." }
+        format.html { redirect_to @product, notice: t("flash.success", model: "Product", action: "creation") }
         format.json { render :show, status: :created, location: @product }
       else
         puts @product.errors.full_messages
@@ -40,7 +40,7 @@ class ProductsController < ApplicationController
   def update
     respond_to do |format|
       if @product.update(product_params)
-        format.html { redirect_to @product, notice: "Product was successfully updated.", status: :see_other }
+        format.html { redirect_to @product, notice: t("flash.success", model: "Product", action: "updation"), status: :see_other }
         format.json { render :show, status: :ok, location: @product }
         @product.broadcast_replace_later_to "products",
         partial: "store/product"
@@ -55,7 +55,7 @@ class ProductsController < ApplicationController
   def destroy
     if @product.destroy
       respond_to do |format|
-        format.html { redirect_to products_path, notice: "Product was successfully destroyed.", status: :see_other }
+        format.html { redirect_to products_path, notice: t("flash.success", model: "Product", action: "destruction"), status: :see_other }
         format.json { head :no_content }
       end
     else

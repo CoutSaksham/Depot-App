@@ -35,7 +35,7 @@ class LineItemsController < ApplicationController
     respond_to do |format|
       if @line_item.save
         format.turbo_stream { @current_item = @line_item }
-        format.html { redirect_to store_index_url, notice: "Item added to cart" }
+        format.html { redirect_to store_index_url, notice: t("line_item.create.added") }
         format.json { render :show, status: :created, location: @line_item }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -48,7 +48,7 @@ class LineItemsController < ApplicationController
   def update
     respond_to do |format|
       if @line_item.update(line_item_params)
-        format.html { redirect_to @line_item, notice: "Line item was successfully updated.", status: :see_other }
+        format.html { redirect_to @line_item, notice: t("flash.success", model: "Line Item", action: "updation"), status: :see_other }
         format.json { render :show, status: :ok, location: @line_item }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -63,7 +63,7 @@ class LineItemsController < ApplicationController
       destroy
       return
     end
-    notice = params[:num].to_i > 0 ? "Quantity was successfully increased." : "Quantity was successfully decreased."
+    notice = params[:num].to_i > 0 ? t("line_items.update_quantity.increased") : t("line_items.update_quantity.decreased") 
     respond_to do |format|
       if @line_item.save
         format.turbo_stream do
@@ -73,7 +73,7 @@ class LineItemsController < ApplicationController
           locals: { cart: @cart }
           )
         end
-        format.html { redirect_to store_index_url, notice: "Item added to cart" }
+        format.html { redirect_to store_index_url, notice: t("line_item.create.added") }
         format.json { render :show, status: :created, location: @line_item }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -97,7 +97,7 @@ class LineItemsController < ApplicationController
 
       format.html do
         redirect_to request.path,
-                    notice: "Item removed from cart",
+                    notice: t("line_item.destroy.removed"),
                     status: :see_other
       end
 
