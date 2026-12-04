@@ -8,7 +8,7 @@ class AdminController < ApplicationController
     from = params[:from] || Date.current - RECENT_ORDERS_WINDOW
     to = params[:to] || Date.current
     if to < from
-      flash[:notice] = "End date cannot be less than start date"
+      flash[:notice] = t("admin.index.date_range_message")
     end
     @recent_orders = Order.by_date(from = from, to = to)
   end

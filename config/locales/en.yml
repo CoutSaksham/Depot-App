@@ -1,32 +1,3 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
   layouts:
     application:
@@ -78,3 +49,93 @@ en:
   thanks: "Thank you for your order"
   user_mailer:
     welcome: "Welcome!"
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation"
+      greeting: "Dear %{name},"
+      thank_you: "Thank you for your recent order from The Pragmatic Store."
+      order_items: "You ordered the following items:"
+      shipping: "We'll send you a separate email when your order ships."
+      quantity: "Quantity"
+      price: "Price"
+      total: "Total"
+    orders_summary:
+          subject: "Your Order History - Pragmatic Store"
+          greeting: "Dear %{name},"
+          introduction: "Here is a summary of all your orders."
+          order: "Order"
+          order_date: "Order Date"
+          total: "Order Total"
+          thank_you: "Thank you for shopping with The Pragmatic Store!"
+  time:
+    formats:
+      long: "%B %d, %Y at %I:%M %p"
+  activerecord:
+    errors:
+      format: "%{attribute} %{message}"
+      messages:
+        blank: "can't be blank"
+        taken: "has already been taken"
+        too_short: "is too short (minimum %{count} characters)"
+        too_long: "is too long (maximum %{count} characters)"
+        invalid: "is invalid"
+        confirmation: "doesn't match confirmation"
+        accepted: "must be accepted"
+        inclusion: "is not included in the list"
+        numericality: "is not a number"
+        restrict_dependent_destroy:
+                has_one: "Cannot delete record because a dependent %{record} exists."
+                has_many: "Cannot delete record because dependent %{record} exist."
+  custom_errors:
+    max_uploads: "Cannot upload more than %{limit}"
+  flash:
+    success: "%{model} %{action} completed successfully."
+    failure: "%{model} %{action} could not be completed."
+    not_found: "%{model} could not be found."
+    already_exists: "%{model} already exists."
+    unauthorized: "You are not authorized to %{action} this %{model}."
+    login_success: "You have successfully logged in."
+    login_failure: "Invalid email or password."
+    logout_success: "You have successfully logged out."
+    inactivity_logout: "You have been logged out due to inactivity"
+    login_request: "Please login"
+    registration_success: "%{model} registration completed successfully."
+    registration_failure: "%{model} registration could not be completed."
+    password_updated: "Password updated successfully."
+    password_mismatch: "Password confirmation does not match."
+    session_expired: "Your session has expired. Please log in again."
+    access_denied: "Access denied."
+    changes_saved: "Changes to %{model} saved successfully."
+    changes_discarded: "Changes to %{model} discarded."
+  admin:
+    index:
+      date_range_message: "End date cannot be less than start date"
+  cart:
+    empty:
+      is_already: "Your cart is empty"
+      success: "Cart was successfully emptied"
+  line_item:
+    create:
+      added: "Item added to cart"
+    destroy:
+      removed: "Item removed from cart"
+    update_quantity:
+      increased: "Quanitity was successfully increased"
+      decreased: "Quantity was successfully decreased"
+  category:
+    create:
+      parent_is_subcategory_error: "Cannot make a subcategory the parent category"
+    destroy:
+      subcategory_association_error: "Cannot delete category because a Product is associated with a subcategory"
+  product:
+    validate:
+      special_chars_spaces_error: "Cannot have special characters or spaces"
+      too_short: "Must be longer than %{length}"
+      too_long: "Must be shorter than %{length}"
+  user:
+    validate:
+      email: "Must be a valid email"
+      last_user: "Can't delete last user"
+      admin_delete: "Can't delete the admin"
+      admin_update: "Can't update the admin"
+  

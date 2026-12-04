@@ -17,14 +17,14 @@ class Product < ApplicationRecord
   validates :permalink, uniqueness: { case_sensitive: false },
             format: {
               with: ONLY_LETTERS_NUMBERS_AND_HYPHENS,
-              message: "Cannot have special characters or spaces"
+              message: I18n.t("product.validate.special_chars_spaces_error")
             }, allow_blank: true
   validates :permalink_words, length: { is: EXACT_NUMBER_OF_PERMALINK_WORDS }, allow_blank: true
 
   validates_length_of :description_words,
             in: MINIMUM_DESCRIPTION_WORDS..MAXIMUM_DESCRIPTION_WORDS,
-            too_short: "must be longer than #{MINIMUM_DESCRIPTION_WORDS}",
-            too_long: "must be shorter than #{MAXIMUM_DESCRIPTION_WORDS}",
+            too_short: I18n.t("product.validate.too_short", length: MINIMUM_DESCRIPTION_WORDS),
+            too_long: I18n.t("product.validate.too_long", length: MAXIMUM_DESCRIPTION_WORDS),
             allow_blank: true
 
   validates :image_url, url: true
@@ -52,12 +52,12 @@ class Product < ApplicationRecord
 
   private def update_related_category_parent_counter(num)
     category = Category.find(category_id_in_database)
-    category.update_parent_counter(num) if category.parent_category_id.present?
+    category.update_parent_counter(num) if category.parent_id.present?
   end
 
   private def max_three_images
     if images.attachments.size > MAXIMUM_NUMBER_OF_PHOTOS
-      errors.add(:images, "Cannot upload more than #{MAXIMUM_NUMBER_OF_PHOTOS}")
+      errors.add(:images, I18n.t("custom_errors.max_uploads", limit: MAXIMUM_NUMBER_OF_PHOTOS))
     end
   end
 

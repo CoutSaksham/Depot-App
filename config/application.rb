@@ -25,5 +25,8 @@ module Depot
     # config.eager_load_paths << Rails.root.join("extras")
 
     config.autoload_paths << Rails.root.join("app/validators")
+
+    config.i18n.available_locales = [:en, :es]
+    config.i18n.default_locale = :en
   end
 end

@@ -72,3 +72,64 @@ es:
   thanks: "Gracias por su pedido" 
   user_mailer:
     welcome: "Bienvenido!"
+  order_mailer:
+    received:
+      subject: "Confirmación de pedido de Pragmatic Store"
+      greeting: "Estimado/a %{name},"
+      thank_you: "Gracias por tu reciente pedido en The Pragmatic Store."
+      order_items: "Has pedido los siguientes artículos:"
+      shipping: "Te enviaremos otro correo electrónico cuando se envíe tu pedido."
+      quantity: "Cantidad"
+      price: "Precio"
+      total: "Total"
+    orders_summary:
+      subject: "Historial de pedidos - Pragmatic Store"
+      greeting: "Estimado/a %{name},"
+      introduction: "Aquí tienes un resumen de todos tus pedidos."
+      order: "Pedido"
+      order_date: "Fecha del pedido"
+      total: "Total del pedido"
+      thank_you: "¡Gracias por comprar en The Pragmatic Store!"
+  time:
+    formats:
+      long: "%d de %B de %Y a las %H:%M"
+  activerecord:
+    errors:
+      format: "%{attribute} %{message}"
+      messages:
+        blank: "no puede estar en blanco"
+        taken: "ya está en uso"
+        too_short: "es demasiado corto (mínimo %{count} caracteres)"
+        too_long: "es demasiado largo (máximo %{count} caracteres)"
+        invalid: "no es válido"
+        confirmation: "no coincide con la confirmación"
+        accepted: "debe ser aceptado"
+        inclusion: "no está incluido en la lista"
+        numericality: "no es un número"
+        restrict_dependent_destroy:
+          has_one: "No se puede eliminar %{record} porque existe un registro dependiente."
+          has_many: "No se puede eliminar %{record} porque existen registros dependientes."
+  custom_errors:
+    max_uploads: "No se pueden subir más de %{limit} imágenes."
+  flash:
+    success: "%{model}: %{action} completado correctamente."
+    failure: "%{model}: no se pudo completar %{action}."
+    not_found: "No se pudo encontrar %{model}."
+    already_exists: "%{model} ya existe."
+    unauthorized: "No tienes autorización para %{action} este %{model}."
+    login_success: "Has iniciado sesión correctamente."
+    login_failure: "Correo electrónico o contraseña incorrectos."
+    logout_success: "Has cerrado sesión correctamente."
+    registration_success: "El registro de %{model} se completó correctamente."
+    registration_failure: "No se pudo completar el registro de %{model}."
+    password_updated: "La contraseña se actualizó correctamente."
+    password_mismatch: "La confirmación de la contraseña no coincide."
+    session_expired: "Tu sesión ha expirado. Inicia sesión de nuevo."
+    access_denied: "Acceso denegado."
+    changes_saved: "Los cambios en %{model} se guardaron correctamente."
+    changes_discarded: "Se descartaron los cambios en %{model}."
+  admin:
+    index:
+      date_range_message: "La fecha de finalización no puede ser anterior a la fecha de inicio"
+
+    

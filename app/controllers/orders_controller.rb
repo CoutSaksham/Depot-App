@@ -32,6 +32,7 @@ class OrdersController < ApplicationController
 
     respond_to do |format|
       if @order.save
+        OrderMailer.with(order: @order).received(@order).deliver_now
         Cart.destroy(session[:cart_id])
         session[:cart_id] = nil
         ChargeOrderJob.perform_later(@order, pay_type_params.to_h)
@@ -50,7 +51,7 @@ class OrdersController < ApplicationController
   def update
     respond_to do |format|
       if @order.update(order_params)
-        format.html { redirect_to @order, notice: "Order was successfully updated.", status: :see_other }
+        format.html { redirect_to @order, notice: t("flash.success", model: "Order", action: "updation"), status: :see_other }
         format.json { render :show, status: :ok, location: @order }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -64,7 +65,7 @@ class OrdersController < ApplicationController
     @order.destroy!
 
     respond_to do |format|
-      format.html { redirect_to orders_path, notice: "Order was successfully destroyed.", status: :see_other }
+      format.html { redirect_to orders_path, notice: t("flash.success", model: "Order", action: "destruction"), status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -82,7 +83,7 @@ class OrdersController < ApplicationController
 
     def ensure_cart_isnt_empty
       if @cart.line_items.empty?
-        redirect_to store_index_url, notice: "Your cart is empty"
+        redirect_to store_index_url, notice: t("cart.empty.is_already")
       end
     end
 
