@@ -60,7 +60,7 @@ class Product < ApplicationRecord
     old_parent_id = parent_ids[old_id]
     new_parent_id = parent_ids[new_id]
 
-    return if old_parent_id == new_parent_id  # same parent, or both top-level: net zero
+    return if old_parent_id == new_parent_id
 
     Category.update_counters(old_parent_id, products_count: DECREMENT_DELTA) if old_parent_id
     Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
