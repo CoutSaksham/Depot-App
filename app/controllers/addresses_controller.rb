@@ -49,11 +49,29 @@ class AddressesController < ApplicationController
 
   # DELETE /addresses/1 or /addresses/1.json
   def destroy
-    @address.destroy!
+    if @address.destroy
+      respond_to do |format|
+        format.html do
+          redirect_to addresses_path,
+                      notice: "Address was successfully destroyed.",
+                      status: :see_other
+        end
 
-    respond_to do |format|
-      format.html { redirect_to addresses_path, notice: "Address was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+        format.json { head :no_content }
+      end
+    else
+      respond_to do |format|
+        format.html do
+          redirect_to addresses_path,
+                      alert: "Address could not be deleted.",
+                      status: :see_other
+        end
+
+        format.json do
+          render json: { error: @address.errors.full_messages },
+                status: :unprocessable_entity
+        end
+      end
     end
   end
 
