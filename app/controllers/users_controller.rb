@@ -76,7 +76,7 @@ class UsersController < ApplicationController
     @pagy, @orders = pagy(@user.orders, limit: ORDERS_PER_PAGE)
   end
 
-  def line_items  
+  def line_items
     @pagy, @line_items = pagy(@user.line_items, limit: LINE_ITEMS_PER_PAGE)
   end
 
