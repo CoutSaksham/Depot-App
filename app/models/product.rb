@@ -37,7 +37,7 @@ class Product < ApplicationRecord
   after_create :increment_related_category_parent_counter
   after_destroy :decrement_related_category_parent_counter
   after_update :update_related_category_parent_counter, if: :saved_change_to_category_id?
-  
+
   scope :enabled, -> { where(enabled: true) }
   scope :associated_with_line_item, -> { joins(:line_items).distinct }
 
