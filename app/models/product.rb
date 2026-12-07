@@ -35,26 +35,12 @@ class Product < ApplicationRecord
   validates :discount_price, numericality: { less_than_or_equal_to: :price }
   validate :max_three_images
 
-<<<<<<< HEAD
   before_validation :set_default_title, unless: :title?
   before_validation :set_default_discount_price, unless: :discount_price?
   after_create :increment_related_category_parent_counter
   after_destroy :decrement_related_category_parent_counter
   after_update :update_related_category_parent_counter, if: :saved_change_to_category_id?
-  
-=======
-  validate :max_three_images
 
-  before_validation :set_default_title, unless: -> { title.present? }
-  before_validation :set_default_discount_price, unless: -> { discount_price.present? }
-  after_create -> { update_related_category_parent_counter(1) }
-  after_destroy -> { update_related_category_parent_counter(-1) }
-  before_update -> { update_related_category_parent_counter(-1) },
-                if: :will_save_change_to_category_id?
-  after_update -> { update_related_category_parent_counter(1) },
-                if: :saved_change_to_category_id?
-
->>>>>>> ff71cad082cb89e7ed4503cf88090d7e0040c5f3
   scope :enabled, -> { where(enabled: true) }
   scope :associated_with_line_item, -> { joins(:line_items).distinct }
 
@@ -62,7 +48,6 @@ class Product < ApplicationRecord
     associated_with_line_item.pluck(:title)
   end
 
-<<<<<<< HEAD
   private def increment_related_category_parent_counter
     Category.update_counters(category.parent_id, products_count: INCREMENT_DELTA) if category.parent_id.present?
   end
@@ -84,8 +69,6 @@ class Product < ApplicationRecord
     Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
   end
 
-=======
->>>>>>> ff71cad082cb89e7ed4503cf88090d7e0040c5f3
   private def max_three_images
     if images.attachments.size > MAXIMUM_NUMBER_OF_PHOTOS
       errors.add(:images, "Cannot upload more than #{MAXIMUM_NUMBER_OF_PHOTOS}")
