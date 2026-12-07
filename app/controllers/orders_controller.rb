@@ -1,6 +1,6 @@
 class OrdersController < ApplicationController
   include CurrentCart
-
+ 
   before_action :set_cart, :set_current_user, only: %i[ new create ]
   before_action :ensure_cart_isnt_empty, only: %i[ new ]
   before_action :set_order, only: %i[ show edit update destroy ]
