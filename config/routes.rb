@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :addresses
   resources :categories
   get "admin" => "admin#index"
   controller :sessions do

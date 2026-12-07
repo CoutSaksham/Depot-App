@@ -78,14 +78,10 @@
 
   <div style="margin-bottom:18px;">
     <%= form.label :category_id, style: "display:block; margin-bottom:7px; font-size:13px; font-weight:600; color:#334155;" %>
-    <% categories = Category.all.inject([]) do |arr, cat| %>
-      <% arr << [cat.name, cat.id] %>
-    <% end %>
+    <% product_form_presenter = ProductFormPresenter.new(product) %>
     <%= form.select :category_id,
-        options_for_select([
-          ["Select a category", ""]
-        ] + categories, product.category),
-        {},
+        product_form_presenter.category_options,
+        { prompt: "Select a category", selected: product_form_presenter.selected_category_id },
         style: "display:block; width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #{product.errors[:category].any? ? '#f87171' : '#cbd5e1'}; border-radius:8px; background:#ffffff; color:#0f172a; font-size:14px; outline-color:#2563eb;" %>
   </div>
 
@@ -96,6 +92,12 @@
         style: "display:block; margin-bottom:9px; color:#334155; font-size:14px; font-weight:600;" %>
 
     <div style="padding:18px; background:#f8fafc; border:2px dashed #86bfa0; border-radius:10px;">
+
+      <% product.images.each do |image| %>
+        <% if image.persisted? %>
+          <%= form.hidden_field :images, multiple: true, value: image.signed_id %>
+        <% end %>
+      <% end %>
 
       <%= form.file_field :images,
           multiple: true,

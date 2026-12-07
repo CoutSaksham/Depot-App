@@ -6,6 +6,7 @@ class Product < ApplicationRecord
   INCREMENT_DELTA = 1
   DECREMENT_DELTA = -1
   MAXIMUM_NUMBER_OF_PHOTOS = 3
+  MAXIMUM_IMAGE_SIZE = 1.megabyte
 
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
@@ -33,7 +34,9 @@ class Product < ApplicationRecord
   validates :discount_price, numericality: { greater_than_or_equal_to: 0.01 }
   validates :discount_price, less_than_price: true
   validates :discount_price, numericality: { less_than_or_equal_to: :price }
-  validate :max_three_images
+  validate :max_allowed_images
+  validate :images_in_correct_format
+  validate :images_within_size_limit
 
   before_validation :set_default_title, unless: :title?
   before_validation :set_default_discount_price, unless: :discount_price?
@@ -69,9 +72,21 @@ class Product < ApplicationRecord
     Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
   end
 
-  private def max_three_images
-    if images.attachments.size > MAXIMUM_NUMBER_OF_PHOTOS
-      errors.add(:images, "Cannot upload more than #{MAXIMUM_NUMBER_OF_PHOTOS}")
+  private def max_allowed_images
+    return if images.attachments.size <= MAXIMUM_NUMBER_OF_PHOTOS
+
+    errors.add(:images, "Cannot upload more than #{MAXIMUM_NUMBER_OF_PHOTOS}")
+  end
+
+  private def images_in_correct_format
+    images.each do |image|
+      errors.add(:images, "must be an image") unless image.content_type.to_s.start_with?("image/")
+    end
+  end
+
+  private def images_within_size_limit
+    images.each do |image|
+      errors.add(:images, "must be 1 MB or smaller") if image.byte_size > MAXIMUM_IMAGE_SIZE
     end
   end
 

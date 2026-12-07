@@ -1,5 +1,5 @@
 namespace :port_legacy_products do
-  desc "Assign the first category to all existing products"
+  desc "Assign the first category to uncategorized products"
 
   task assign_category: :environment do
     first_category = Category.first
@@ -9,10 +9,16 @@ namespace :port_legacy_products do
       next
     end
 
-    Product.find_each do |product|
-      product.update!(category: first_category)
+    failures = []
+
+    Product.where(category_id: nil).find_each do |product|
+      unless product.update(category: first_category)
+        failures << "Product #{product.id}: #{product.errors.full_messages.to_sentence}"
+      end
     end
 
-    puts "Successfully assigned #{first_category.name} to all products."
+    abort "Failed to assign category to some products:\n#{failures.join("\n")}" if failures.any?
+
+    puts "Successfully assigned #{first_category.name} to all uncategorized products."
   end
 end

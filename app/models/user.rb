@@ -4,7 +4,7 @@ class User < ApplicationRecord
   has_many :orders, dependent: :restrict_with_error
   has_many :line_items, through: :orders
   has_one :address, dependent: :destroy
-  accepts_nested_attributes_for :address
+  accepts_nested_attributes_for :address, reject_if: :all_blank, allow_destroy: true
   has_secure_password
 
   validates :name, presence: true

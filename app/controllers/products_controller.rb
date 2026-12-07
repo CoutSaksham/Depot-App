@@ -1,5 +1,6 @@
 class ProductsController < ApplicationController
   before_action :set_product, only: %i[ edit update destroy ]
+  before_action :set_product_with_attached_images, only: :show
 
   # GET /products or /products.json
   def index
@@ -8,7 +9,6 @@ class ProductsController < ApplicationController
 
   # GET /products/1 or /products/1.json
   def show
-    @product = Product.with_attached_images.find(params[:id])
   end
 
   # GET /products/new
@@ -67,6 +67,10 @@ class ProductsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_product
       @product = Product.find(params.expect(:id))
+    end
+
+    def set_product_with_attached_images
+      @product = Product.with_attached_images.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

@@ -18,7 +18,7 @@
   <div class="product-slider" data-slider>
 
     <div class="slides">
-      <% @product.images.each_with_index do |image, index| %>
+      <% product.images.each_with_index do |image, index| %>
 
         <div class="slide <%= 'active' if index == 0 %>">
           <%= image_tag image %>
