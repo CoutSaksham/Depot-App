@@ -3,9 +3,12 @@ class Product < ApplicationRecord
   MAXIMUM_DESCRIPTION_WORDS = 10
   EXACT_NUMBER_OF_PERMALINK_WORDS = 3
   DEFAULT_TITLE = "abc".freeze
+  INCREMENT_DELTA = 1
+  DECREMENT_DELTA = -1
 
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
+  belongs_to :category, counter_cache: true
 
   validates :title, :description, :image_url, presence: true
   validates :price, presence: true, numericality: { greater_than_or_equal_to: 0.01 }
@@ -31,12 +34,36 @@ class Product < ApplicationRecord
 
   before_validation :set_default_title, unless: :title?
   before_validation :set_default_discount_price, unless: :discount_price?
+  after_create :increment_related_category_parent_counter
+  after_destroy :decrement_related_category_parent_counter
+  after_update :update_related_category_parent_counter, if: :saved_change_to_category_id?
 
   scope :enabled, -> { where(enabled: true) }
   scope :associated_with_line_item, -> { joins(:line_items).distinct }
 
   def self.associated_with_line_item_titles
     associated_with_line_item.pluck(:title)
+  end
+
+  private def increment_related_category_parent_counter
+    Category.update_counters(category.parent_id, products_count: INCREMENT_DELTA) if category.parent_id.present?
+  end
+
+  private def decrement_related_category_parent_counter
+    Category.update_counters(category.parent_id, products_count: DECREMENT_DELTA) if category.parent_id.present?   
+  end
+
+  private def update_related_category_parent_counter
+    old_id, new_id = saved_change_to_category_id
+
+    parent_ids = Category.where(id: [old_id, new_id]).pluck(:id, :parent_id).to_h
+    old_parent_id = parent_ids[old_id]
+    new_parent_id = parent_ids[new_id]
+
+    return if old_parent_id == new_parent_id
+
+    Category.update_counters(old_parent_id, products_count: DECREMENT_DELTA) if old_parent_id
+    Category.update_counters(new_parent_id, products_count: INCREMENT_DELTA) if new_parent_id
   end
 
   private def description_words
