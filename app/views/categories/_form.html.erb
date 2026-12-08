@@ -19,8 +19,8 @@
   </div>
 
   <div class="my-5">
-    <%= form.label :parent_category_id, "Parent Category", class: "block font-medium mb-1" %>
-    <%= form.collection_select :parent_category_id,
+    <%= form.label :parent_id, "Parent Category", class: "block font-medium mb-1" %>
+    <%= form.collection_select :parent_id,
         Category.where.not(id: category.id),
         :id,
         :name,

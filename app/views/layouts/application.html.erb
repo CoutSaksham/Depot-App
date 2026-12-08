@@ -168,6 +168,6 @@
     </section>
 
   </body>
-  <%= "Hit Counter: #{Rails.cache.read("total_page_hits")}" %>
+  <%= "Hit Counter: #{Rails.cache.read(:total_page_hits)}" %>
   <p>Your IP address is: <%= request.remote_ip %></p>
 </html>

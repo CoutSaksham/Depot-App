@@ -17,7 +17,7 @@ class AdminController < ApplicationController
   end
 
   def categories
-    @categories = Category.eager_load(:sub_categories)
+    @categories = Category.includes(:sub_categories)
     render template: "categories/index"
   end
 end

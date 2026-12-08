@@ -24,8 +24,7 @@ class ApplicationController < ActionController::Base
   private def check_inactivity_timeout
     return unless session[:user_id]
 
-    if session[:last_activity_at].present? &&
-      Time.current - Time.zone.at(session[:last_activity_at]) > 5.minutes
+    if session[:last_activity_at].present? && Time.current.to_f - session[:last_activity_at] > 5.minutes.to_f
       session.delete(:user_id)
       session.delete(:last_activity_at)
       redirect_to login_path, alert: "You have been logged out due to inactivity."
@@ -36,17 +35,13 @@ class ApplicationController < ActionController::Base
 
   private def measure_response_time
     start_time = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    puts "Calculated start_time to be #{start_time}"
     yield
-
     duration = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - start_time) * 1000
-    puts "Calculated duration to be #{duration}"
-
     response.headers["X-Responded-In"] = "#{duration.round(2)}ms"
   end
 
   private def increment_hit_counter
-    Rails.cache.increment("total_page_hits", 1, initial: 0)
+    Rails.cache.increment(:total_page_hits, 1, initial: 0)
   end
 
   protected
