@@ -22,7 +22,7 @@
 
     <% img = line_item.product.images.first %>
 
-    <% if img.present? %>
+    <% if img.present? && false%>
       <%= image_tag attachments["#{line_item.id}_#{img.filename}"].url %>
     <% end %>
   </div>

@@ -7,7 +7,7 @@ class OrderMailer < ApplicationMailer
   #   en.order_mailer.received.subject
   #
   def received(order)
-    @order = order
+    @order = Order.eager_load(:user, line_items: {product: { images_attachments: :blob }}).find(order.id)
 
     locale = {
       "english" => :en,
@@ -19,12 +19,12 @@ class OrderMailer < ApplicationMailer
       @order.line_items.each do |item|
         item.product.images.each_with_index do |img, index|
           if index.zero?
-            attachments.inline["#{item.id}_#{img.filename}"] = {
+            attachments.inline[ "#{item.id}_#{img.filename}" ] = {
               mime_type: img.content_type,
               content: img.download
             }
           else
-            attachments[img.filename.to_s] = {
+            attachments[ "#{item.id}_#{img.filename}" ] = {
               mime_type: img.content_type,
               content: img.download
             }
