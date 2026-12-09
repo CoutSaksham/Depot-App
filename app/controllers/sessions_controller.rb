@@ -16,12 +16,12 @@ class SessionsController < ApplicationController
         redirect_to "/"
       end
     else
-      redirect_to login_url, alert: "Invalid user/password combination"
+      redirect_to login_url, alert: t("flash.login_failure")
     end
   end
 
   def destroy
     session[:user_id] = nil
-    redirect_to store_index_url, notice: "Logged out"
+    redirect_to store_index_url, notice: t("flash.logout_success")
   end
 end

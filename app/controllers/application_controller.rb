@@ -1,5 +1,9 @@
 class ApplicationController < ActionController::Base
+
+  before_action :set_i18n_locale_from_user_preference
+
   before_action :set_i18n_locale_from_params
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
@@ -16,7 +20,7 @@ class ApplicationController < ActionController::Base
 
   private def ensure_user_is_admin
     unless User.find(session[:user_id]).role == 'admin'
-      flash[:notice] = "You don't have privilege to access this section"
+      flash[:notice] = t("flash.access_denied")
       redirect_to "/"
     end
   end
@@ -28,7 +32,7 @@ class ApplicationController < ActionController::Base
       Time.current - Time.zone.at(session[:last_activity_at]) > 5.minutes
       session.delete(:user_id)
       session.delete(:last_activity_at)
-      redirect_to login_path, alert: "You have been logged out due to inactivity."
+      redirect_to login_path, alert: t("flash.inactivity_logout")
     else
       session[:last_activity_at] = Time.current.to_f
     end
@@ -36,12 +40,8 @@ class ApplicationController < ActionController::Base
 
   private def measure_response_time
     start_time = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    puts "Calculated start_time to be #{start_time}"
     yield
-
     duration = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - start_time) * 1000
-    puts "Calculated duration to be #{duration}"
-
     response.headers["X-Responded-In"] = "#{duration.round(2)}ms"
   end
 
@@ -52,7 +52,22 @@ class ApplicationController < ActionController::Base
   protected
   def authorize
     unless User.find_by(id: session[:user_id])
-      redirect_to login_url, notice: "Please log in"
+      redirect_to login_url, notice: t("flash.login_request")
+    end
+  end
+
+  def set_i18n_locale_from_user_preference
+    I18n.locale = if session[:user_id]
+      user = User.find_by(id: session[:user_id])
+
+      case user&.preferred_language
+      when "spanish"
+        :es
+      else
+        :en
+      end
+    else
+      I18n.default_locale
     end
   end
 

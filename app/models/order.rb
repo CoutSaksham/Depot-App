@@ -20,6 +20,12 @@ class Order < ApplicationRecord
     where(created_at: from...to)
   }
 
+  after_create_commit :send_confirmation_email
+
+  def send_confirmation_email
+    OrderMailer.with(order: self).received(self).deliver_now
+  end
+
   def add_line_items_from_cart(cart)
     cart.line_items.each do |item|
       item.cart_id = nil

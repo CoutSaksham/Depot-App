@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_094703) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_125503) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -80,7 +80,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_094703) do
 
   create_table "categories", force: :cascade do |t|
     t.string "name"
-    t.bigint "parent_category_id"
+    t.bigint "parent_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "products_count", default: 0, null: false
@@ -119,7 +119,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_094703) do
     t.boolean "enabled", default: false
     t.decimal "discount_price", precision: 5, scale: 2
     t.string "permalink"
-    t.bigint "category_id"
+    t.bigint "category_id", null: false
     t.index ["category_id"], name: "index_products_on_category_id"
   end
 
@@ -140,12 +140,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_094703) do
     t.datetime "updated_at", null: false
     t.string "email"
     t.string "role", default: "user"
+    t.integer "preferred_language", default: 0, null: false
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "addresses", "users"
-  add_foreign_key "categories", "categories", column: "parent_category_id"
+  add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "line_items", "carts"
   add_foreign_key "line_items", "orders"
   add_foreign_key "line_items", "products"

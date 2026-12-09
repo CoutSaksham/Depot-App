@@ -2,6 +2,11 @@ class User < ApplicationRecord
   ADMIN_EMAIL = "admin@depot.com".freeze
   DEFAULT_ROLE = "user".freeze
 
+  enum :preferred_language, {
+    english: 0,
+    spanish: 1
+  }
+
   has_many :orders, dependent: :restrict_with_error
   has_many :line_items, through: :orders
   has_one :address, dependent: :destroy
@@ -12,10 +17,10 @@ class User < ApplicationRecord
   validates :email, uniqueness: true,
     format: {
       with: EMAIL_FORMAT,
-      message: "must be a valid email address"
+      message: I18n.t("user.validate.email")
     }
 
-  before_destroy :ensure_admin_is_not_destroyed
+  before_destroy :ensure_admin_is_not_destroyed, prepend: true
   before_update :ensure_admin_is_not_updated
   before_destroy :ensure_an_admin_remains
   before_validation :set_default_role
@@ -30,7 +35,7 @@ class User < ApplicationRecord
 
   private def ensure_an_admin_remains
     if User.count == 1
-      raise Error.new "Can't delete last user"
+      raise Error.new I18n.t("user.validate.last_user")
     end
   end
 
@@ -41,14 +46,14 @@ class User < ApplicationRecord
   private def ensure_admin_is_not_destroyed
     return unless is_admin?
 
-    errors.add(:base, "Cannot destroy the admin")
+    errors.add(:base, I18n.t("user.validate.admin_delete"))
     throw :abort
   end
 
   private def ensure_admin_is_not_updated
     return unless was_admin?
 
-    errors.add(:base, "Cannot update the admin")
+    errors.add(:base, I18n.t("user.validate.admin_update"))
     throw :abort
   end
 

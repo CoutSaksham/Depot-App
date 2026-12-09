@@ -26,7 +26,7 @@ class CartsController < ApplicationController
 
     respond_to do |format|
       if @cart.save
-        format.html { redirect_to @cart, notice: "Cart was successfully created." }
+        format.html { redirect_to @cart, notice: t("flash.success", model: "Cart", action: "creation") }
         format.json { render :show, status: :created, location: @cart }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -39,7 +39,7 @@ class CartsController < ApplicationController
   def update
     respond_to do |format|
       if @cart.update(cart_params)
-        format.html { redirect_to @cart, notice: "Cart was successfully updated.", status: :see_other }
+        format.html { redirect_to @cart, notice: t("flash.success", model: "Cart", action: "updation"), status: :see_other }
         format.json { render :show, status: :ok, location: @cart }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -53,7 +53,7 @@ class CartsController < ApplicationController
     @cart.destroy!
 
     respond_to do |format|
-      format.html { redirect_to carts_path, notice: "Cart was successfully destroyed.", status: :see_other }
+      format.html { redirect_to carts_path, notice: t("flash.success", model: "Cart", action: "destruction"), status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -69,7 +69,7 @@ class CartsController < ApplicationController
           locals: { cart: @cart }
         )
       end
-      format.html { redirect_to request.path, notice: "Cart was successfully emptied.", status: :see_other }
+      format.html { redirect_to request.path, notice: t("cart.empty.success"), status: :see_other }
       format.json { head :no_content }
     end
   end
