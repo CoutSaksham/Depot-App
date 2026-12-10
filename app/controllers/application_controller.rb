@@ -1,4 +1,8 @@
 class ApplicationController < ActionController::Base
+  include InactivityTimeout
+  include ResponseTime
+  include HitCounter
+
   before_action :set_i18n_locale_from_params
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -7,16 +11,19 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :authorize
-# ...
-protected
-  def set_current_user
-    @user = User.find(session[:user_id])
-  end
+  before_action :increment_hit_counter
+  before_action :auto_session_timeout
+  around_action :measure_response_time
 
+  protected
   def authorize
     unless @user || User.find(session[:user_id])
       redirect_to login_url, notice: "Please log in"
     end
+  end
+
+  def set_current_user
+    @user ||= User.find(session[:user_id])
   end
 
   def set_i18n_locale_from_params

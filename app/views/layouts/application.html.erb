@@ -53,6 +53,13 @@
 
     </header>
 
+    
+    <% if flash[:notice].present? %>
+      <div style="padding:12px; background:#fee2e2; color:#991b1b;">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
     <section style="display:flex; min-height:calc(100vh - 91px); background:#f8fafc;">
 
       <nav style="width:220px; flex-shrink:0; padding:28px 16px; box-sizing:border-box; background:#14532d;">
@@ -168,4 +175,6 @@
     </section>
 
   </body>
+  <%= "Hit Counter: #{Rails.cache.read(:total_page_hits)}" %>
+  <p>Your IP address is: <%= request.remote_ip %></p>
 </html>
