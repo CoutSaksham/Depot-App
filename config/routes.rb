@@ -9,7 +9,6 @@ Rails.application.routes.draw do
     end
 
     get "/categories/:id/books", to: redirect("/")
-
     namespace :admin do
       get "reports", to: "index"
       get "categories", to: "categories"
