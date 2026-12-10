@@ -67,9 +67,11 @@
         </div>
 
       <% end %>
-
-      <% @recent_orders.each do |order| %>
-        <%= render order %>
+      
+      <% if @recent_orders %>
+        <% @recent_orders.each do |order| %>
+          <%= render order %>
+        <% end %>
       <% end %>
     </div>
 

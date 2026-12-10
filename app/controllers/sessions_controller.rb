@@ -9,11 +9,10 @@ class SessionsController < ApplicationController
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
       session[:last_activity_at] = Time.current.to_f
-      if user.role == "admin"
-        puts "Admin identified"
+      if user.is_admin?
         redirect_to "/admin/reports"
       else
-        redirect_to "/"
+        redirect_to store_index_path
       end
     else
       redirect_to login_url, alert: "Invalid user/password combination"

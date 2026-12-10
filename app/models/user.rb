@@ -24,6 +24,10 @@ class User < ApplicationRecord
   class Error < StandardError
   end
 
+  def is_admin?
+    role == 'admin'
+  end
+
   private def set_default_role
     self.role ||= DEFAULT_ROLE
   end
@@ -50,10 +54,6 @@ class User < ApplicationRecord
 
     errors.add(:base, "Cannot update the admin")
     throw :abort
-  end
-
-  private def is_admin?
-    email == ADMIN_EMAIL
   end
 
   private def was_admin?
