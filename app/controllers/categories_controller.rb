@@ -1,5 +1,6 @@
 class CategoriesController < ApplicationController
   before_action :set_category, only: %i[ show edit update destroy books ]
+  before_action :ensure_user_is_admin, only: :books
 
   # GET /categories or /categories.json
   def index

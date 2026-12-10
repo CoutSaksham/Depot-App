@@ -19,10 +19,4 @@ class AdminController < ApplicationController
     @categories = Category.includes(:sub_categories)
     render template: "categories/index"
   end
-
-  private def ensure_user_is_admin
-    unless set_current_user&.is_admin?
-      redirect_to store_index_path, notice: "You don't have privilege to access this section"
-    end
-  end
 end

@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     end
 
     get "/categories/:id/books", to: redirect("/")
-    # get "admin" => "admin#index"
+
     namespace :admin do
       get "reports", to: "index"
       get "categories", to: "categories"
@@ -23,10 +23,6 @@ Rails.application.routes.draw do
     get "sessions/create"
     get "sessions/destroy"
     
-    resources :users, only: [] do
-      get :orders, on: :collection
-      get :line_items, on: :collection
-    end
     resources :users
 
     get "/my-orders", to: "users#orders"
