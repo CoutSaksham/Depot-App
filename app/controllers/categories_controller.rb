@@ -1,5 +1,6 @@
 class CategoriesController < ApplicationController
-  before_action :set_category, only: %i[ show edit update destroy ]
+  before_action :set_category, only: %i[ show edit update destroy books ]
+  before_action :ensure_user_is_admin, only: :books
 
   # GET /categories or /categories.json
   def index
@@ -75,10 +76,15 @@ class CategoriesController < ApplicationController
     end
   end
 
+  def books
+    @products = @category.products + @category.subcategory_products
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_category
-      @category = Category.find(params.expect(:id))
+      id = params[:id] || params[:category_id]
+      @category = Category.find(id)
     end
 
     # Only allow a list of trusted parameters through.
